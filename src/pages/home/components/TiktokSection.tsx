@@ -10,6 +10,7 @@ const TiktokSection = () => {
             <div className="tiktok-text-content">
                <h2 className="section-subtitle tiktok-title">{t.tiktok.title}</h2>
                <p className="tiktok-desc">{t.tiktok.desc}</p>
+               <p className="tiktok-love">{t.tiktok.love}</p>
             </div>
 
             <div className="tiktok-embed-container">

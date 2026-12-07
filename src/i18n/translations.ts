@@ -1,8 +1,8 @@
 export const translations = {
   en: {
     header: {
-      title: "You just stay beautiful, I'll take care of the rest",
-      cta: "Continuing our journey of love",
+      title: "May you be forever happy and truly beautiful",
+      cta: "See our sky of memories",
       userProof: "Give you 9,999+ kisses!",
     },
     benefits: {
@@ -16,7 +16,8 @@ export const translations = {
     },
     tiktok: {
       title: "The story of us",
-      desc: "This video captures the journey we've traveled so far. I hope it keeps growing longer with each passing day and stays endless, just like us.",
+      desc: "This website will keep every one of the happiest moments we've been through, and it will live on forever in the browser. If someone happens to wander in here someday, they'll know just how much we loved each other.",
+      love: "I love you so much ❤️",
     },
     howItWorks: {
       title: "How It Works",
@@ -26,6 +27,20 @@ export const translations = {
       step2Desc: "We transform your choices into an adorable invitation to send to your special someone.",
       step3Title: "Get a Yes!",
       step3Desc: "Your loved one fills out the invitation, and you view their reply on your dashboard.",
+    },
+    gallery: {
+      title: "Our sky of memories",
+      photos: "photos",
+      albums: "albums",
+      allAlbums: "All albums",
+      notFound: "This album doesn't exist.",
+      loading: "Loading our memories...",
+      empty: "No photos yet. Memories are on their way ❤️",
+      error: "Couldn't load the photos. Please try again later.",
+      unknownDate: "Some day together",
+      close: "Close",
+      prev: "Previous photo",
+      next: "Next photo",
     },
     invite: {
       back: "Back",
@@ -71,8 +86,8 @@ export const translations = {
   },
   vi: {
     header: {
-      title: "Em cứ xinh đẹp thôi, anh lo hết",
-      cta: "Tiếp tục hành trình tình yêu của chúng ta",
+      title: "Em mãi mãi hạnh phúc và thật xinh đẹp nhé",
+      cta: "Xem bầu trời kỷ niệm",
       userProof: "Tặng em 9,999+ nụ hôn!",
     },
     benefits: {
@@ -86,7 +101,8 @@ export const translations = {
     },
     tiktok: {
       title: "Câu chuyện của chúng mình",
-      desc: "Video này ghi lại hành trình chúng mình đã đi qua. Anh hy vọng nó sẽ ngày càng dài hơn theo từng ngày và mãi mãi bất tận, giống như tình yêu của chúng mình vậy.",
+      desc: "Trang web này sẽ lưu giữ lại tất cả những điều hạnh phúc nhất mà tụi mình đã trải qua và nó sẽ tồn tại mãi mãi trên trình duyệt. Nếu sau này có ai đó vô tình ghé thăm vào đây, họ sẽ biết được rằng chúng mình đã từng yêu thương nhau như thế nào.",
+      love: "Anh yêu em nhiều lắm ❤️",
     },
     howItWorks: {
       title: "Cách thức hoạt động",
@@ -96,6 +112,20 @@ export const translations = {
       step2Desc: "Chúng tôi biến lựa chọn của bạn thành một lời mời dễ thương gửi đến người đặc biệt.",
       step3Title: "Nhận cái gật đầu!",
       step3Desc: "Người thương của bạn điền vào lời mời và bạn có thể xem phản hồi của họ.",
+    },
+    gallery: {
+      title: "Bầu trời kỷ niệm",
+      photos: "tấm ảnh",
+      albums: "album",
+      allAlbums: "Tất cả album",
+      notFound: "Không tìm thấy album này.",
+      loading: "Đang tải kỷ niệm...",
+      empty: "Chưa có ảnh nào. Kỷ niệm đang trên đường tới ❤️",
+      error: "Không tải được ảnh. Thử lại sau nhé.",
+      unknownDate: "Một ngày bên nhau",
+      close: "Đóng",
+      prev: "Ảnh trước",
+      next: "Ảnh tiếp theo",
     },
     invite: {
       back: "Quay lại",

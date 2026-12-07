@@ -13,8 +13,8 @@ const Header = () => {
    const navigate = useNavigate();
    const { t } = useLanguage();
 
-   const startInvite = () => {
-      navigate('invite')
+   const openGallery = () => {
+      navigate('/plan-our-date/gallery');
    }
 
    return (
@@ -23,7 +23,7 @@ const Header = () => {
             <h1>{t.header.title}</h1>
             <a
                className="cta-button-large"
-               onClick={startInvite}>
+               onClick={openGallery}>
                {t.header.cta}
             </a>
             <div className="user-proof">

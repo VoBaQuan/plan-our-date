@@ -685,6 +685,26 @@ main {
   line-height: 1.6;
 }
 
+.tiktok-love {
+  margin-top: 18px;
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  background: linear-gradient(45deg, #ff3380, #ffcc00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transform-origin: left center;
+  animation: love-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes love-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+
 .tiktok-cta {
   font-size: 1.1em;
   padding: 15px 30px;

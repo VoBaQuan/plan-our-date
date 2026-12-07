@@ -1,0 +1,352 @@
+.gallery-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+  box-sizing: border-box;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.gallery-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gallery-header p {
+  margin: 6px 0 0;
+  color: #666;
+}
+
+.gallery-message {
+  text-align: center;
+  color: #666;
+  padding: 48px 16px;
+}
+
+.gallery-grid {
+  width: 100%;
+}
+
+/* Danh sách album dạng card */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.album-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  background: linear-gradient(135deg, #ffd6e8, #f3e1ff);
+  box-shadow: 0 8px 24px rgba(204, 0, 102, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Card và hàng ảnh lần lượt trồi lên khi mở trang (--i = thứ tự, đặt trong code) */
+@keyframes gallery-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.album-card {
+  animation: gallery-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 120ms);
+}
+
+.album-card:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.album-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(204, 0, 102, 0.25);
+}
+
+.album-card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.album-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.album-card img.loaded {
+  opacity: 1;
+}
+
+.album-card:hover img {
+  transform: scale(1.06);
+}
+
+.album-card-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 48px 18px 16px;
+  background: linear-gradient(to top, rgba(40, 0, 25, 0.75), rgba(40, 0, 25, 0));
+  color: #fff;
+}
+
+.album-card-info h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.album-card-info p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  /* invite.css đặt màu chung cho mọi thẻ p nên phải ghi rõ màu ở đây */
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Nút quay lại danh sách album */
+.album-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  color: var(--color-primary-dark);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.album-back:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.gallery-row {
+  animation: gallery-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms + 150ms);
+  content-visibility: auto;
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+  overflow: hidden;
+}
+
+.gallery-tile {
+  flex: 0 1 auto;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: linear-gradient(135deg, #ffd6e8, #f3e1ff);
+}
+
+.gallery-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.3s ease;
+}
+
+.gallery-tile img.loaded {
+  opacity: 1;
+}
+
+/* invite.css có "button:hover { transform: scale(1.05) }" cho mọi nút -> tắt cho ô ảnh,
+   chỉ phóng nhẹ ảnh bên trong. isolation giữ góc bo tròn khi ảnh đang phóng to. */
+.gallery-tile:hover {
+  transform: none;
+}
+
+.gallery-tile {
+  isolation: isolate;
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-tile:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 8, 16, 0.92);
+  animation: lightbox-in 0.2s ease;
+  touch-action: pan-y;
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox-frame {
+  position: relative;
+  max-width: 94vw;
+  max-height: 84dvh;
+}
+
+.lightbox-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox-thumb {
+  filter: blur(8px);
+}
+
+.lightbox-full {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox-full.loaded {
+  opacity: 1;
+}
+
+.lightbox-btn {
+  position: absolute;
+  padding: 0;
+  letter-spacing: normal;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  background: var(--color-primary);
+}
+
+.lightbox-close {
+  top: 16px;
+  right: 16px;
+}
+
+.lightbox-prev {
+  left: 16px;
+}
+
+.lightbox-next {
+  right: 16px;
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+}
+
+/* Người dùng bật "giảm chuyển động" trong hệ điều hành -> tắt hiệu ứng trồi lên */
+@media (prefers-reduced-motion: reduce) {
+  .album-card,
+  .gallery-row {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-page {
+    padding: 16px 6px 60px;
+  }
+
+  /* Điện thoại: 2 card mỗi hàng */
+  .album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .album-card {
+    border-radius: 14px;
+  }
+
+  .album-card-info {
+    padding: 32px 10px 10px;
+  }
+
+  .album-card-info h2 {
+    font-size: 1rem;
+  }
+
+  .album-card-info p {
+    font-size: 0.8rem;
+  }
+
+  /* Trên điện thoại dùng vuốt là chính, nút chuyển ảnh nhỏ lại và nằm sát mép */
+  .lightbox-prev,
+  .lightbox-next {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .lightbox-prev {
+    left: 6px;
+  }
+
+  .lightbox-next {
+    right: 6px;
+  }
+}
