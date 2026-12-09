@@ -42,6 +42,18 @@ export const translations = {
       prev: "Previous photo",
       next: "Next photo",
     },
+    letter: {
+      greeting: "To Khánh Linh,",
+      paragraphs: [
+        "I'm so happy and grateful to walk beside you and hold your hand through so many wonderful things in this life. Khánh Linh, you are an amazing and beautiful girl.",
+        "The trips we planned for so long, the places we had never been, the beautiful views, the lovely cafés, the delicious food...",
+        "There were days of pouring rain, but to me they never made our trips harder — they became wonderful memories. Thank you for walking through those rainy days with me.",
+        "I'm sorry for the times I made you sad and cry — but even when you cry, you still look so pretty.",
+        "Many of our plans and dreams for the future may be on pause, but memories are something that can never be lost.",
+        "Thank you, Khánh Linh, for being my pride, and the most wonderful, most beautiful girl of mine.",
+      ],
+      signature: "Bá Quận",
+    },
     invite: {
       back: "Back",
       next: "Next",
@@ -126,6 +138,18 @@ export const translations = {
       close: "Đóng",
       prev: "Ảnh trước",
       next: "Ảnh tiếp theo",
+    },
+    letter: {
+      greeting: "Gửi Khánh Linh,",
+      paragraphs: [
+        "Thật vui và hạnh phúc khi được đồng hành và nắm tay em trải qua biết bao nhiêu điều thú vị trên cuộc đời này. Khánh Linh là một người con gái tuyệt vời, xinh đẹp.",
+        "Những chuyến đi mà chúng ta đã lên kế hoạch từ rất lâu, những nơi mà tụi mình chưa từng đến, những cảnh đẹp, quán đẹp, món ăn ngon,...",
+        "Có những ngày mưa tầm tả nhưng với anh những điều đó không làm chuyến đi khó khăn hơn mà nó còn là một kỷ niệm tuyệt vời, cảm ơn em vì đã cùng anh đi qua những ngày mưa.",
+        "Anh xin lỗi vì những lúc làm em buồn khóc nhé, nhưng lúc em khóc nhìn em cũng rất là xinh nữa.",
+        "Nhiều kế hoạch và dự định trong tương lai của mình tuy đã tạm dừng nhưng kỷ niệm sẽ là thứ không bao giờ mất đi được.",
+        "Biết ơn Khánh Linh vì em đã là một điều tự hào và một người con gái tuyệt vời, xinh đẹp nhất của anh.",
+      ],
+      signature: "Bá Quận",
     },
     invite: {
       back: "Quay lại",

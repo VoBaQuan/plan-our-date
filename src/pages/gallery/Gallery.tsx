@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../../common/context/LanguageContext';
 import { groupPhotos, groupSlug, groupTitle, photoUrl } from './layout';
 import { usePhotos } from './usePhotos';
+import LoveLetter from './LoveLetter';
 import './gallery.css';
 
 // Vị trí cuộn lúc bấm vào album, để bấm "Tất cả album" quay về đúng chỗ cũ.
@@ -31,6 +32,8 @@ const Gallery = () => {
           </p>
         )}
       </div>
+
+      <LoveLetter />
 
       {status === 'loading' && <p className="gallery-message">{t.gallery.loading}</p>}
       {status === 'error' && <p className="gallery-message">{t.gallery.error}</p>}

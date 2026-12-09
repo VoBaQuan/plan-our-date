@@ -35,6 +35,131 @@
   width: 100%;
 }
 
+/* Lá thư đầu trang gallery */
+.love-letter {
+  position: relative;
+  max-width: 760px;
+  margin: 8px auto 48px;
+  padding: clamp(32px, 5vw, 56px) clamp(24px, 6vw, 64px) clamp(28px, 4vw, 44px);
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 243, 248, 0.82) 55%, rgba(248, 238, 255, 0.82) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 24px 60px rgba(204, 0, 102, 0.13),
+    0 2px 6px rgba(204, 0, 102, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+/* Dải màu ở mép trên như mép phong bì */
+.love-letter::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #ff7eb3, var(--color-primary), var(--color-accent), #ff7eb3);
+}
+
+.letter-heart {
+  position: absolute;
+  top: 18px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: rgba(255, 0, 127, 0.18);
+  pointer-events: none;
+  user-select: none;
+}
+
+.letter-heart-left {
+  left: 22px;
+  transform: rotate(-16deg);
+}
+
+.letter-heart-right {
+  right: 22px;
+  font-size: 2.4rem;
+  transform: rotate(14deg);
+}
+
+.love-letter .letter-greeting {
+  margin: 0 0 22px;
+  font-family: 'Dancing Script', var(--font-main);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: normal;
+  /* invite.css viết hoa mọi h2 và thêm bóng trắng -> trả lại kiểu chữ viết tay */
+  text-transform: none;
+  text-shadow: none;
+  color: var(--color-primary-dark);
+}
+
+.love-letter .letter-paragraph {
+  margin: 0 0 1.15em;
+  font-family: var(--font-main);
+  font-weight: 500;
+  font-size: clamp(1.02rem, 2.3vw, 1.14rem);
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+  color: #5b3a4b;
+  text-wrap: pretty;
+}
+
+/* Chữ cái đầu thư viết to kiểu thư tay */
+.love-letter .letter-paragraph:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: 'Dancing Script', var(--font-main);
+  font-weight: 700;
+  font-size: 3.4em;
+  line-height: 0.85;
+  color: var(--color-primary);
+}
+
+.letter-name {
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.letter-signature {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  font-family: 'Dancing Script', var(--font-main);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4vw, 2.1rem);
+  color: var(--color-primary);
+}
+
+.letter-signature-line {
+  width: 48px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary));
+}
+
+.letter-signature-heart {
+  display: inline-block;
+  font-family: var(--font-main);
+  font-size: 0.8em;
+  animation: letter-heartbeat 1.6s ease-in-out infinite;
+}
+
+@keyframes letter-heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+
 /* Danh sách album dạng card */
 .album-grid {
   display: grid;
@@ -301,7 +426,8 @@
 /* Người dùng bật "giảm chuyển động" trong hệ điều hành -> tắt hiệu ứng trồi lên */
 @media (prefers-reduced-motion: reduce) {
   .album-card,
-  .gallery-row {
+  .gallery-row,
+  .letter-signature-heart {
     animation: none;
   }
 }
@@ -309,6 +435,28 @@
 @media (max-width: 768px) {
   .gallery-page {
     padding: 16px 6px 60px;
+  }
+
+  /* Lá thư trên điện thoại: viền nhỏ lại, chữ vẫn đủ to để đọc thoải mái */
+  .love-letter {
+    margin: 4px 4px 32px;
+    border-radius: 22px;
+    padding: 36px 22px 26px;
+  }
+
+  .love-letter .letter-paragraph {
+    line-height: 1.85;
+    margin-bottom: 1em;
+  }
+
+  .letter-heart-left {
+    left: 14px;
+    top: 12px;
+  }
+
+  .letter-heart-right {
+    right: 14px;
+    top: 10px;
   }
 
   /* Điện thoại: 2 card mỗi hàng */
